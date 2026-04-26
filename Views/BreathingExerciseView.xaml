@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FinalAppV4.Views.BreathingExerciseView">
+
+    <!-- ✅ ONE root layout -->
+    <VerticalStackLayout
+        Padding="24"
+        Spacing="20"
+        HorizontalOptions="Center"
+        BackgroundColor="{StaticResource PinkBackground}">
+
+        <!-- Breathing Animation -->
+        <Grid
+            HeightRequest="200"
+            WidthRequest="200"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+            <Frame
+                x:Name="BreathingCircle"
+                HeightRequest="160"
+                WidthRequest="160"
+                CornerRadius="80"
+                BackgroundColor="{StaticResource PinkPrimary}"
+                Opacity="0.25"
+                HasShadow="False"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="20">
+
+                <!-- Header -->
+                <Label
+                    Text="Take a Moment to Breathe"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource PinkPrimary}" />
+
+                <Label
+                    Text="Slow, deep breathing can help reduce stress and calm your body."
+                    FontSize="14"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource PinkTextMuted}" />
+
+                <!-- Instruction Card -->
+                <Frame
+                    BackgroundColor="White"
+                    CornerRadius="16"
+                    Padding="20"
+                    HasShadow="False"
+                    WidthRequest="320">
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            Text="How it works"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource PinkPrimary}" />
+
+                        <Label Text="• Inhale slowly through your nose" />
+                        <Label Text="• Exhale gently through your mouth" />
+                        <Label Text="• Let the pace guide you" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Breathing Prompt -->
+                <Label
+                    Text="{Binding BreathingPrompt}"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource PinkPrimary}" />
+
+                <!-- Breath Counter -->
+                <Label
+                    Text="{Binding BreathCountText}"
+                    FontSize="16"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource PinkTextDark}" />
+
+                <!-- Controls -->
+                <HorizontalStackLayout
+                    Spacing="16"
+                    HorizontalOptions="Center">
+
+                    <Button
+                        Text="Inhale"
+                        WidthRequest="120"
+                        TextColor="White"
+                        BackgroundColor="{StaticResource PinkPrimary}"
+                        Command="{Binding InhaleCommand}" />
+
+                    <Button
+                        Text="Exhale"
+                        WidthRequest="120"
+                        TextColor="White"
+                        BackgroundColor="{StaticResource PinkSecondary}"
+                        Command="{Binding ExhaleCommand}" />
+                </HorizontalStackLayout>
+
+                <!-- Session Feedback -->
+                <Label
+                    Text="{Binding SessionFeedback}"
+                    FontSize="14"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{StaticResource PinkTextMuted}" />
+
+                <Button
+                    Text="Finish Session"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PinkPrimary}"
+                    Command="{Binding FinishSessionCommand}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </VerticalStackLayout>
+</ContentView>

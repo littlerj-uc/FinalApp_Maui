@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FinalAppV4.Views.PinLockPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource PinkBackground}">
+
+    <VerticalStackLayout
+        Padding="40"
+        Spacing="20"
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+
+        <Label
+            Text="🔒"
+            FontSize="48"
+            HorizontalTextAlignment="Center" />
+
+        <!-- ✅ MUST MATCH CODE-BEHIND -->
+        <Label
+            x:Name="TitleLabel"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="{StaticResource PinkPrimary}"
+            HorizontalTextAlignment="Center" />
+
+        <!-- ✅ MUST MATCH CODE-BEHIND -->
+        <Label
+            x:Name="SubtitleLabel"
+            FontSize="14"
+            TextColor="{StaticResource PinkTextMuted}"
+            HorizontalTextAlignment="Center" />
+
+        <!-- ✅ MUST MATCH CODE-BEHIND -->
+        <Entry
+            x:Name="PinEntry"
+            Placeholder="Enter 4-digit PIN"
+            Keyboard="Numeric"
+            MaxLength="4"
+            IsPassword="True"
+            WidthRequest="140"
+            HorizontalTextAlignment="Center"
+            TextChanged="OnPinChanged" />
+
+        <!-- ✅ MUST MATCH CODE-BEHIND -->
+        <Entry
+            x:Name="ConfirmPinEntry"
+            Placeholder="Confirm PIN"
+            Keyboard="Numeric"
+            MaxLength="4"
+            IsPassword="True"
+            WidthRequest="140"
+            HorizontalTextAlignment="Center"
+            IsVisible="False"
+            TextChanged="OnConfirmPinChanged" />
+
+        <!-- ✅ MUST MATCH CODE-BEHIND -->
+        <Label
+            x:Name="ErrorLabel"
+            FontSize="13"
+            TextColor="DarkRed"
+            IsVisible="False"
+            HorizontalTextAlignment="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

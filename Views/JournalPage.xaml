@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FinalAppV4.Views.JournalPage"
+    Title="Journal"
+    BackgroundColor="{StaticResource PinkBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="24">
+
+            <!-- Header -->
+            <Label
+                Text="Journal Reflection"
+                Style="{StaticResource SectionHeader}" />
+
+            <Label
+                Text="Writing about your day can help organize thoughts and manage stress."
+                TextColor="{StaticResource PinkTextMuted}" />
+
+            <!-- Journal Entry Editor -->
+            <Frame>
+                <Editor
+                    Text="{Binding JournalText}"
+                    Placeholder="Write your thoughts here..."
+                    AutoSize="TextChanges"
+                    HeightRequest="180"
+                    BackgroundColor="Transparent" />
+            </Frame>
+
+            <!-- Writing Prompts -->
+            <Frame>
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        Text="Need a prompt?"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="• What went well today?"
+                        FontSize="13"
+                        TextColor="{StaticResource PinkTextMuted}" />
+
+                    <Label
+                        Text="• What felt challenging?"
+                        FontSize="13"
+                        TextColor="{StaticResource PinkTextMuted}" />
+
+                    <Label
+                        Text="• One thing you're proud of:"
+                        FontSize="13"
+                        TextColor="{StaticResource PinkTextMuted}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Save Button -->
+            <Button
+                Text="Save Journal Entry"
+                Command="{Binding SaveJournalCommand}" />
+
+            <!-- Past Entries Header -->
+            <Label
+                Text="Recent Journal Entries"
+                Style="{StaticResource SectionHeader}" />
+
+            <!-- Past Entries List -->
+            <Frame>
+                <CollectionView ItemsSource="{Binding SavedEntries}">
+                    <CollectionView.EmptyView>
+                        <Label
+                            Text="No saved journal entries yet."
+                            TextColor="{StaticResource PinkTextMuted}"
+                            HorizontalTextAlignment="Center" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,6">
+                                <VerticalStackLayout Spacing="6">
+
+                                    <!-- Date / Time -->
+                                    <Label
+                                        Text="{Binding DisplayDate}"
+                                        FontSize="12"
+                                        TextColor="{StaticResource PinkTextMuted}" />
+
+                                    <!-- Entry Text -->
+                                    <Label
+                                        Text="{Binding Content}"
+                                        LineBreakMode="WordWrap"
+                                        MaxLines="4" />
+
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

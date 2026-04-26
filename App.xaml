@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:FinalAppV4.Converters"
+    x:Class="FinalAppV4.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- ✅ Converters -->
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+
+            <!-- ✅ Brand colors -->
+            <Color x:Key="PinkBackground">#FFF4F7</Color>
+            <Color x:Key="PinkPrimary">#F48FB1</Color>
+            <Color x:Key="PinkSecondary">#F7B7C7</Color>
+            <Color x:Key="PinkTextMuted">#7A4C58</Color>
+            <Color x:Key="PinkTextDark">#56333C</Color>
+            <Color x:Key="PinkCard">#FFE1EA</Color>
+
+            <!-- ✅ Navigation colors -->
+            <Color x:Key="NavBackgroundColor">#F48FB1</Color>
+            <Color x:Key="NavTextColor">White</Color>
+            <Color x:Key="NavAccentColor">#F7B7C7</Color>
+
+            <!-- ✅ Global font styles -->
+            <Style TargetType="Label">
+                <Setter Property="FontFamily" Value="Arial" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor"
+                        Value="{StaticResource PinkTextDark}" />
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="FontFamily" Value="Arial" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="FontFamily" Value="Arial" />
+            </Style>
+
+            <Style TargetType="Editor">
+                <Setter Property="FontFamily" Value="Arial" />
+            </Style>
+
+            <!-- ✅ Semantic text styles -->
+            <Style x:Key="SectionHeader"
+                   TargetType="Label">
+                <Setter Property="FontFamily" Value="Arial" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor"
+                        Value="{StaticResource PinkPrimary}" />
+            </Style>
+
+            <Style x:Key="HeadingLabel"
+                   TargetType="Label">
+                <Setter Property="FontFamily" Value="Arial" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor"
+                        Value="{StaticResource PinkPrimary}" />
+            </Style>
+
+            <!-- ✅ SINGLE merged Shell style (THIS FIXES THE CRASH) -->
+            <Style TargetType="Shell">
+                <!-- Nav bar -->
+                <Setter Property="Shell.BackgroundColor"
+                        Value="{StaticResource NavBackgroundColor}" />
+                <Setter Property="Shell.TitleColor"
+                        Value="{StaticResource NavTextColor}" />
+                <Setter Property="Shell.UnselectedColor"
+                        Value="#DDFFFFFF" />
+                <Setter Property="Shell.DisabledColor"
+                        Value="#99FFFFFF" />
+                <Setter Property="Shell.NavBarHasShadow"
+                        Value="False" />
+
+                <!-- Tab bar -->
+                <Setter Property="Shell.TabBarBackgroundColor"
+                        Value="#F48FB1" />
+                <Setter Property="Shell.TabBarForegroundColor"
+                        Value="White" />
+                <Setter Property="Shell.TabBarUnselectedColor"
+                        Value="#DDFFFFFF" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>

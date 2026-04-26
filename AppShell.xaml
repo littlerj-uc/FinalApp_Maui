@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:FinalAppV4.Views"
+    x:Class="FinalAppV4.AppShell"
+    Shell.BackgroundColor="{StaticResource PinkBackground}"
+    Shell.TabBarBackgroundColor="{StaticResource PinkBackground}"
+    Shell.TabBarForegroundColor="{StaticResource PinkPrimary}"
+    Shell.TabBarUnselectedColor="{StaticResource PinkTextMuted}">
+
+    <TabBar>
+
+        <Tab Title="Home" Route="Home">
+            <Tab.Icon>
+                <FontImageSource Glyph="🏠" Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </Tab>
+
+        <Tab Title="Mood" Route="Mood">
+            <Tab.Icon>
+                <FontImageSource Glyph="🙂" Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:MoodCheckInPage}" />
+        </Tab>
+
+        <Tab Title="Journal" Route="Journal">
+            <Tab.Icon>
+                <FontImageSource Glyph="✏️" Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:JournalPage}" />
+        </Tab>
+
+        <Tab Title="Breathing" Route="Breathing">
+            <Tab.Icon>
+                <FontImageSource Glyph="🌬️" Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:BreathingExercisePage}" />
+        </Tab>
+
+        <Tab Title="Grounding" Route="Grounding">
+            <Tab.Icon>
+                <FontImageSource Glyph="🌱" Size="18" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:GroundingExercisePage}" />
+        </Tab>
+
+    </TabBar>
+</Shell>

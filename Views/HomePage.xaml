@@ -1,0 +1,143 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:FinalAppV4.Views"
+    x:Class="FinalAppV4.Views.HomePage"
+    Title="Home"
+    BackgroundColor="{StaticResource PinkBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="24">
+
+            <!-- App Title -->
+            <Label
+                Text="Graduate Stress Manager+"
+                Style="{StaticResource HeadingLabel}"
+                HorizontalOptions="Center" />
+
+            <!-- Today’s Mood Snapshot -->
+            <Frame
+                Padding="20"
+                CornerRadius="18"
+                BackgroundColor="{StaticResource PinkCard}">
+
+                <VerticalStackLayout
+                    Spacing="10"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Label
+                        Text="Today’s Mood Snapshot"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource PinkPrimary}"
+                        HorizontalOptions="Center" />
+
+                    <ContentView
+                        HeightRequest="60"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="{Binding TodaysMoodEmoji}"
+                            FontSize="42"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center" />
+                    </ContentView>
+
+                    <Label
+                        Text="{Binding TodaysMoodText}"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource PinkTextDark}"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Quick Actions -->
+            <Label
+                Text="Quick Actions"
+                Style="{StaticResource SectionHeader}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    Text="🙂 Mood Check‑In"
+                    Grid.Column="0"
+                    Command="{Binding GoToMoodCommand}" />
+
+                <Button
+                    Text="✍️ Journal"
+                    Grid.Column="1"
+                    BackgroundColor="{StaticResource PinkSecondary}"
+                    Command="{Binding GoToJournalCommand}" />
+            </Grid>
+
+            <!-- Today’s Focus -->
+            <Label
+                Text="Today’s Focus"
+                Style="{StaticResource SectionHeader}" />
+
+            <Frame>
+                <Label
+                    Text="{Binding TodaysFocus}"
+                    TextColor="{StaticResource PinkTextMuted}" />
+            </Frame>
+
+            <!-- Week at a Glance -->
+            <Label
+                Text="Your Week at a Glance"
+                Style="{StaticResource SectionHeader}" />
+
+            <Frame>
+                <CollectionView
+                    ItemsSource="{Binding WeeklyMoods}"
+                    ItemsLayout="HorizontalList"
+                    HorizontalScrollBarVisibility="Never">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout
+                                Padding="8"
+                                Spacing="4"
+                                HorizontalOptions="Center">
+
+                                <Label
+                                    Text="{Binding DayLabel}"
+                                    FontSize="12"
+                                    TextColor="{StaticResource PinkTextMuted}"
+                                    HorizontalOptions="Center" />
+
+                                <Label
+                                    Text="{Binding Emoji}"
+                                    FontSize="28"
+                                    HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+            <!-- Daily Coping Tip -->
+            <Label
+                Text="Daily Coping Tip"
+                Style="{StaticResource SectionHeader}" />
+
+            <Frame>
+                <Label
+                    Text="{Binding DailyCopingTip}"
+                    TextColor="{StaticResource PinkTextMuted}" />
+            </Frame>
+
+            <!-- Guided Breathing -->
+            <Label
+                Text="Guided Breathing"
+                Style="{StaticResource SectionHeader}" />
+
+            <Frame>
+                <views:BreathingExerciseView />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

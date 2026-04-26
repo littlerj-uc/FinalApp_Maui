@@ -1,0 +1,172 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FinalAppV4.Views.MoodCheckInPage"
+    Title="Mood Check-In"
+    BackgroundColor="{StaticResource PinkBackground}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- TOP CONTENT -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="24"
+            Spacing="24">
+
+            <Label
+                Text="How are you feeling today?"
+                Style="{StaticResource SectionHeader}" />
+
+            <Label
+                Text="Choose the option that best reflects your current mood."
+                TextColor="{StaticResource PinkTextMuted}" />
+
+            <!-- EMOJI SELECTOR -->
+            <Frame>
+                <Grid ColumnDefinitions="*,*,*,*,*"
+                      ColumnSpacing="12">
+
+                    <Button Text="😢"
+                            FontSize="28"
+                            Command="{Binding SelectMoodCommand}"
+                            CommandParameter="1"
+                            BackgroundColor="{StaticResource PinkButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding SelectedMood}"
+                                         Value="1">
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource PinkPrimary}" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Text="😟"
+                            Grid.Column="1"
+                            FontSize="28"
+                            Command="{Binding SelectMoodCommand}"
+                            CommandParameter="2"
+                            BackgroundColor="{StaticResource PinkButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding SelectedMood}"
+                                         Value="2">
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource PinkPrimary}" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Text="😐"
+                            Grid.Column="2"
+                            FontSize="28"
+                            Command="{Binding SelectMoodCommand}"
+                            CommandParameter="3"
+                            BackgroundColor="{StaticResource PinkButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding SelectedMood}"
+                                         Value="3">
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource PinkPrimary}" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Text="🙂"
+                            Grid.Column="3"
+                            FontSize="28"
+                            Command="{Binding SelectMoodCommand}"
+                            CommandParameter="4"
+                            BackgroundColor="{StaticResource PinkButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding SelectedMood}"
+                                         Value="4">
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource PinkPrimary}" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Text="😄"
+                            Grid.Column="4"
+                            FontSize="28"
+                            Command="{Binding SelectMoodCommand}"
+                            CommandParameter="5"
+                            BackgroundColor="{StaticResource PinkButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding SelectedMood}"
+                                         Value="5">
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource PinkPrimary}" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                </Grid>
+            </Frame>
+
+            <Label
+                Text="{Binding MoodDescription}"
+                TextColor="{StaticResource PinkTextMuted}" />
+
+            <!-- NOTES -->
+            <Frame>
+                <Editor
+                    Text="{Binding MoodNote}"
+                    Placeholder="Optional notes (e.g., exams, sleep, workload)..."
+                    AutoSize="TextChanges"
+                    BackgroundColor="Transparent" />
+            </Frame>
+
+            <Button
+                Text="Save Mood"
+                Command="{Binding SaveMoodCommand}" />
+        </VerticalStackLayout>
+
+        <!-- SAVED MOODS LIST -->
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding MoodEntries}"
+            Margin="24,16">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame
+                        Padding="16"
+                        Margin="0,16"
+                        CornerRadius="16"
+                        BackgroundColor="{StaticResource PinkCard}">
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <!-- ✅ Emoji + description from model -->
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                Text="{Binding DisplayMood}" />
+
+                            <!-- ✅ Pre-formatted timestamp from model -->
+                            <Label
+                                FontSize="12"
+                                TextColor="{StaticResource PinkTextMuted}"
+                                Text="{Binding FormattedTimestamp}" />
+
+                            <!-- Notes -->
+                            <Label
+                                FontSize="14"
+                                TextColor="{StaticResource PinkTextMuted}"
+                                Text="{Binding Notes}" />
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
